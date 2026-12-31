@@ -1,0 +1,15 @@
+{
+  "entity": {
+    "sensor": {
+      "books": { "default": "mdi:bookshelf" },
+      "to_be_read": { "default": "mdi:bookmark-outline" },
+      "reading": { "default": "mdi:book-open-variant" },
+      "read": { "default": "mdi:book-check" }
+    }
+  },
+  "services": {
+    "find_books": { "service": "mdi:book-search" },
+    "add_book": { "service": "mdi:book-plus" },
+    "move_books": { "service": "mdi:bookshelf" }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "config": {
+    "step": {
+      "hassio_confirm": {
+        "title": "Connect to BookLogr",
+        "description": "The BookLogr add-on is running. Connect it to get book counts, shelf search and tools for adding books?"
+      },
+      "user": {
+        "title": "Connect to BookLogr",
+        "description": "Start the BookLogr add-on, and it should be found without this form. If it isn't, fill in where it is.",
+        "data": { "host": "Host", "port": "Port", "token": "Token" },
+        "data_description": {
+          "host": "The hostname on the add-on's page.",
+          "port": "8100, unless you changed the add-on.",
+          "token": "What is in the add-on's file /data/api_token."
+        }
+      },
+      "reauth_confirm": {
+        "title": "BookLogr has a new token",
+        "description": "Restart the BookLogr add-on and it's sent again. If that doesn't help, enter it here.",
+        "data": { "token": "Token" },
+        "data_description": { "token": "What is in the add-on's file /data/api_token." }
+      }
+    },
+    "error": {
+      "cannot_connect": "BookLogr didn't answer. Check that the add-on is running.",
+      "invalid_auth": "BookLogr didn't accept the token."
+    },
+    "abort": {
+      "already_configured": "BookLogr is already connected.",
+      "reauth_successful": "BookLogr is connected again."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "books": {
+        "name": "Books",
+        "unit_of_measurement": "books",
+        "state_attributes": { "shelves": { "name": "Shelves" }, "without_a_shelf": { "name": "Without a shelf" } }
+      },
+      "to_be_read": { "name": "To be read", "unit_of_measurement": "books" },
+      "reading": { "name": "Currently reading", "unit_of_measurement": "books" },
+      "read": { "name": "Read", "unit_of_measurement": "books" }
+    }
+  },
+  "services": {
+    "find_books": {
+      "name": "Find books",
+      "description": "Finds books by title, author, ISBN or shelf.",
+      "fields": {
+        "search": { "name": "Search", "description": "Words from the title, author, ISBN or shelf. All of them have to match." },
+        "shelf": { "name": "Shelf", "description": "Only books on this shelf." },
+        "without_shelf": { "name": "Without a shelf", "description": "Only books that aren't on a shelf yet." }
+      }
+    },
+    "add_book": {
+      "name": "Add a book",
+      "description": "Adds a book by its ISBN, or by title and author. If it's already there, it only moves to the shelf.",
+      "fields": {
+        "isbn": { "name": "ISBN", "description": "The rest is looked up online." },
+        "title": { "name": "Title", "description": "Needed when there is no ISBN." },
+        "author": { "name": "Author", "description": "Who wrote it." },
+        "shelf": { "name": "Shelf", "description": "Where the book is." },
+        "new_shelf": { "name": "New shelf", "description": "Make the shelf if it doesn't exist." },
+        "reading_status": { "name": "Reading status", "description": "To be read, if you leave it out." },
+        "another_copy": { "name": "Another copy", "description": "Add it even if you already have one." }
+      }
+    },
+    "move_books": {
+      "name": "Move books",
+      "description": "Puts books on a shelf.",
+      "fields": {
+        "book_id": { "name": "Book ids", "description": "The ids from Find books." },
+        "shelf": { "name": "Shelf", "description": "Leave it out to take the books off their shelf." },
+        "new_shelf": { "name": "New shelf", "description": "Make the shelf if it doesn't exist." }
+      }
+    }
+  }
+}

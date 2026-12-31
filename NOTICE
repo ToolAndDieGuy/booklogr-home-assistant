@@ -1,0 +1,17 @@
+BookLogr for Home Assistant
+
+This repository packages BookLogr (https://github.com/Mozzo1000/booklogr).
+Copyright 2024 Andreas Backström. Licensed under the Apache License, Version 2.0.
+The icon and logo in booklogr/ are BookLogr's.
+
+The add-on changes BookLogr while it's being built. All of the changes are in
+booklogr/patches/home-assistant.patch:
+
+- It works under the changing address that Home Assistant's sidebar uses.
+- The library page has a search box and a shelf menu, and shows each book's shelf.
+- The book list can be filtered by words and by field values, and includes field values.
+- Removing a book also removes its field values.
+- The page buttons fit on a phone.
+- psycopg2 is replaced by psycopg2-binary, so that no compiler is needed.
+
+The rest of this repository is under the same license.

@@ -2,8 +2,8 @@
 
 Keep track of the books you own, and which shelf each one is on, in Home Assistant.
 
-This packages [BookLogr](https://github.com/Mozzo1000/booklogr) by Andreas Backström. It isn't made or supported by BookLogr or
-Home Assistant. There are two parts:
+This is an unofficial, modified version of [BookLogr](https://github.com/Mozzo1000/booklogr) by
+[Andreas Backström](https://github.com/Mozzo1000). [Credit](#credit) says more. There are two parts:
 
 | Part | What it does |
 |---|---|
@@ -59,6 +59,18 @@ bash tests/unit.sh
 ```
 
 To move to a newer BookLogr, change the commit and checksum in `booklogr/Dockerfile`, and make the patch fit.
+
+## Credit
+
+[BookLogr](https://github.com/Mozzo1000/booklogr) is made by [Andreas Backström](https://github.com/Mozzo1000) and
+[its contributors](https://github.com/Mozzo1000/booklogr/graphs/contributors). They did the work that makes this possible.
+
+If you like it, [sponsor BookLogr](https://github.com/sponsors/Mozzo1000), give
+[their project](https://github.com/Mozzo1000/booklogr) a star, or [help translate it](https://crowdin.com/project/booklogr).
+
+This is an **unofficial, modified version**. BookLogr's author doesn't make, support or endorse it, so please report problems with it
+[here](https://github.com/ToolAndDieGuy/booklogr-home-assistant/issues), not to BookLogr.
+It isn't made or endorsed by Home Assistant either.
 
 ## License
 

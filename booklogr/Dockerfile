@@ -19,6 +19,7 @@ RUN find dist -type f \( -name '*.js' -o -name '*.css' -o -name '*.svg' \) -exec
 FROM python:3.12-slim-bookworm
 WORKDIR /app
 COPY --from=source /src/README.md /src/pyproject.toml /src/LICENSE ./
+COPY NOTICE ./
 COPY --from=source /src/migrations ./migrations
 COPY --from=source /src/api ./api
 RUN pip install --no-cache-dir .
@@ -27,5 +28,6 @@ COPY rootfs /
 RUN chmod +x /run.sh
 CMD ["/run.sh"]
 LABEL org.opencontainers.image.title="BookLogr for Home Assistant" \
+      org.opencontainers.image.description="Unofficial, modified version of BookLogr by Andreas Backström" \
       org.opencontainers.image.licenses="Apache-2.0" \
       org.opencontainers.image.source="https://github.com/ToolAndDieGuy/booklogr-home-assistant"

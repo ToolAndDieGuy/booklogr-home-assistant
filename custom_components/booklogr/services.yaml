@@ -1,0 +1,63 @@
+find_books:
+  fields:
+    search:
+      example: tolkien
+      selector:
+        text:
+    shelf:
+      example: Living room, top
+      selector:
+        text:
+    without_shelf:
+      default: false
+      selector:
+        boolean:
+add_book:
+  fields:
+    isbn:
+      example: "9780547928227"
+      selector:
+        text:
+    title:
+      example: The Hobbit
+      selector:
+        text:
+    author:
+      example: J.R.R. Tolkien
+      selector:
+        text:
+    shelf:
+      example: Living room, top
+      selector:
+        text:
+    new_shelf:
+      default: false
+      selector:
+        boolean:
+    reading_status:
+      selector:
+        select:
+          options:
+            - To be read
+            - Currently reading
+            - Read
+            - Did not finish
+    another_copy:
+      default: false
+      selector:
+        boolean:
+move_books:
+  fields:
+    book_id:
+      required: true
+      example: "[12, 15]"
+      selector:
+        object:
+    shelf:
+      example: Bedroom
+      selector:
+        text:
+    new_shelf:
+      default: false
+      selector:
+        boolean:

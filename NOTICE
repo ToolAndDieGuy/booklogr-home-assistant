@@ -1,17 +1,33 @@
 BookLogr for Home Assistant
 
-This repository packages BookLogr (https://github.com/Mozzo1000/booklogr).
-Copyright 2024 Andreas Backström. Licensed under the Apache License, Version 2.0.
-The icon and logo in booklogr/ are BookLogr's.
+This is an unofficial, modified version of BookLogr, packaged for Home Assistant.
 
-The add-on changes BookLogr while it's being built. All of the changes are in
-booklogr/patches/home-assistant.patch:
+BookLogr
+Copyright 2024 Andreas Backström
+Made by Andreas Backström (Mozzo1000) and BookLogr's contributors
+https://github.com/Mozzo1000/booklogr
+Licensed under the Apache License, Version 2.0. See LICENSE.
+
+BookLogr's name, icon and logo are used only to say what this is a version of. BookLogr's author
+doesn't make, support or endorse this version. Please don't report its problems to BookLogr.
+
+Changes to BookLogr 1.12.0, made in 2026 by ToolAndDieGuy. The source of all of them is
+booklogr/patches/home-assistant.patch, and each changed file says at its top that it was changed:
 
 - It works under the changing address that Home Assistant's sidebar uses.
 - The library page has a search box and a shelf menu, and shows each book's shelf.
 - The book list can be filtered by words and by field values, and includes field values.
 - Removing a book also removes its field values.
 - The page buttons fit on a phone.
+- The footer credits BookLogr and says that this version is modified.
 - psycopg2 is replaced by psycopg2-binary, so that no compiler is needed.
 
-The rest of this repository is under the same license.
+The add-on also starts BookLogr with its own scripts, in booklogr/rootfs/, which:
+
+- sign everyone in as one user, because Home Assistant has already checked who they are,
+- make a Shelf field at the first start,
+- open the library on all books, follow the device's dark mode and skip the welcome screen.
+
+The integration in custom_components/booklogr/ is new, and isn't part of BookLogr.
+
+Everything in this repository is under the Apache License, Version 2.0, like BookLogr.

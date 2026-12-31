@@ -27,6 +27,10 @@ const shots = process.argv[2];
   await page.goto(HOME);
   await page.waitForURL(`${HOME}library`);
   await count(25);
+  assert.match(await page.locator("footer").innerText(), /BookLogr by Andreas Backström and contributors\. Modified, unofficial version/);
+  await page.locator("footer").scrollIntoViewIfNeeded();
+  await shot("credit");
+  await page.evaluate(() => scrollTo(0, 0));
   await shot("library");
 
   const find = page.getByLabel("Find in your books");

@@ -1,8 +1,13 @@
 diff --git a/api/models.py b/api/models.py
-index a3b49e4..3f548f4 100644
+index a3b49e4..659da0e 100644
 --- a/api/models.py
 +++ b/api/models.py
-@@ -147,9 +147,16 @@ class BooksStatusSchema(ma.SQLAlchemyAutoSchema):
+@@ -1,3 +1,4 @@
++# Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ from flask_sqlalchemy import SQLAlchemy
+ from flask_marshmallow import Marshmallow
+ import json as _json
+@@ -147,9 +148,16 @@ class BooksStatusSchema(ma.SQLAlchemyAutoSchema):
  
  class BooksSchema(ma.SQLAlchemyAutoSchema):
      num_notes = ma.Method("get_num_notes")
@@ -19,7 +24,7 @@ index a3b49e4..3f548f4 100644
      def get_num_notes(self, obj):
          query = Notes.query.filter(Notes.book_id==obj.id).count()
          if query:
-@@ -242,6 +249,8 @@ class FieldValue(db.Model):
+@@ -242,6 +250,8 @@ class FieldValue(db.Model):
      book_id = db.Column(db.Integer, db.ForeignKey("books.id", ondelete="CASCADE"), nullable=False)
      field_id = db.Column(db.Integer, db.ForeignKey("fields.id"), nullable=False)
      value = db.Column(db.String, nullable=False)
@@ -29,10 +34,15 @@ index a3b49e4..3f548f4 100644
      def save_to_db(self):
          db.session.add(self)
 diff --git a/api/routes/books.py b/api/routes/books.py
-index 2f26c2a..f42080a 100644
+index 2f26c2a..481063e 100644
 --- a/api/routes/books.py
 +++ b/api/routes/books.py
-@@ -203,6 +203,23 @@ def get_books():
+@@ -1,3 +1,4 @@
++# Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ from flask import Blueprint, request, jsonify
+ from api.models import Books, BooksSchema, NotesSchema, Notes, UserSettings, BooksStatusSchema, Profile, ReadingSessions, ReadingSessionsSchema, Fields, FieldValue, db
+ from api.decorators import required_params, auth_required
+@@ -203,6 +204,23 @@ def get_books():
                schema:
                  type: string
                description: Filter books by exact author name
@@ -56,7 +66,7 @@ index 2f26c2a..f42080a 100644
              - name: sort_by
                in: query
                schema:
-@@ -227,7 +244,7 @@ def get_books():
+@@ -227,7 +245,7 @@ def get_books():
      limit = 25
      offset = request.args.get('offset', 1, type=int)
      if request.args.get("limit"):
@@ -65,7 +75,7 @@ index 2f26c2a..f42080a 100644
  
      claim_id = get_current_user_id()
      query_status = request.args.get("status")
-@@ -256,6 +273,23 @@ def get_books():
+@@ -256,6 +274,23 @@ def get_books():
      if query_author:
          books = books.filter(Books.author==query_author)
  
@@ -90,10 +100,15 @@ index 2f26c2a..f42080a 100644
        sort_field = (Books.current_page * 100.0 / Books.total_pages).label('progress')
      elif sort_by == "created_on":
 diff --git a/pyproject.toml b/pyproject.toml
-index 2dca117..f44a548 100644
+index 2dca117..dd9f78b 100644
 --- a/pyproject.toml
 +++ b/pyproject.toml
-@@ -13,7 +13,7 @@ Flask = "3.1.3"
+@@ -1,3 +1,4 @@
++# Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ [tool.poetry]
+ name = "booklogr-api"
+ version = "1.12.0"
+@@ -13,7 +14,7 @@ Flask = "3.1.3"
  python-dotenv = "1.2.2"
  Flask-JWT-Extended = "4.7.1"
  flask-cors = "6.0.2"
@@ -103,19 +118,21 @@ index 2dca117..f44a548 100644
  flask-sqlalchemy = "3.1.1"
  marshmallow-sqlalchemy = "1.5.0"
 diff --git a/web/index.html b/web/index.html
-index f04338d..0ebd239 100644
+index f04338d..67abc17 100644
 --- a/web/index.html
 +++ b/web/index.html
-@@ -2,7 +2,7 @@
+@@ -1,8 +1,9 @@
+ <!doctype html>
  <html lang="en">
    <head>
++    <!-- Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant -->
      <meta charset="UTF-8" />
 -    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
 +    <link rel="icon" type="image/svg+xml" href="./icon.svg" />
      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
      <title>BookLogr</title>
      <link rel="preconnect" href="https://fonts.googleapis.com">
-@@ -11,7 +11,7 @@
+@@ -11,7 +12,7 @@
  
      <meta property="og:title" content="BookLogr" data-rh="true" />
      <meta property="og:description" content="A simple, self-hosted service to keep track of your personal library." data-rh="true"  />
@@ -125,10 +142,15 @@ index f04338d..0ebd239 100644
    <body>
      <div id="root"></div>
 diff --git a/web/src/components/AddBookManualModal.jsx b/web/src/components/AddBookManualModal.jsx
-index b7df1b5..c179958 100644
+index b7df1b5..008ef9f 100644
 --- a/web/src/components/AddBookManualModal.jsx
 +++ b/web/src/components/AddBookManualModal.jsx
-@@ -123,7 +123,7 @@ function AddBookManualModal(props) {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useEffect, useState } from 'react'
+ import { TextInput, Button, Select, Label, Textarea, Tooltip, Card, HelperText} from 'flowbite-react';
+ import useToast from '../toast/useToast';
+@@ -123,7 +124,7 @@ function AddBookManualModal(props) {
                      <h2>{t("book.book_cover")}</h2>
                      <Img crossorigin="anonymous" width={200} height={200} className="shadow-2xl object-fit rounded" src={"https://covers.openlibrary.org/b/isbn/" + isbn + "-M.jpg?default=false"}
                          loader={<Skeleton count={1} width={200} height={200} borderRadius={0} inline={true}/>}
@@ -138,10 +160,15 @@ index b7df1b5..c179958 100644
                      <Tooltip content={t("book.not_implemented")}>
                          <Button disabled>{t("actions.replace_cover")}</Button>
 diff --git a/web/src/components/EditionItem.jsx b/web/src/components/EditionItem.jsx
-index 8daa502..61aa14a 100644
+index 8daa502..dd2aae2 100644
 --- a/web/src/components/EditionItem.jsx
 +++ b/web/src/components/EditionItem.jsx
-@@ -11,7 +11,7 @@ function EditionItem({data, selected_isbn}) {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React from 'react'
+ import { useThemeMode } from 'flowbite-react';
+ import Skeleton from 'react-loading-skeleton'
+@@ -11,7 +12,7 @@ function EditionItem({data, selected_isbn}) {
      const { t } = useTranslation();
      const isbn = data.isbn_13?.[0];
      const coverId = data.covers?.[0];
@@ -150,11 +177,36 @@ index 8daa502..61aa14a 100644
      const coverClassName = "h-full w-full rounded object-contain shadow-2xl";
      
      function extractYear(dateString) {
+diff --git a/web/src/components/Footer.jsx b/web/src/components/Footer.jsx
+index c07a3a6..48dcfa0 100644
+--- a/web/src/components/Footer.jsx
++++ b/web/src/components/Footer.jsx
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import { Footer as FFooter, FooterCopyright, FooterLink, FooterLinkGroup, FooterIcon } from 'flowbite-react';
+ import { IoLogoGithub } from "react-icons/io";
+ import { DarkThemeToggle } from "flowbite-react";
+@@ -14,6 +15,10 @@ function Footer() {
+             <CheckUpdate currentVersion={import.meta.env.VITE_APP_VERSION}/>
+           </div>
+           <FooterIcon target="_blank" href="https://github.com/Mozzo1000/booklogr" icon={IoLogoGithub}/>
++          <p className="format dark:format-invert text-xs">
++            <a href="https://github.com/Mozzo1000/booklogr" target="_blank" rel="noreferrer">BookLogr</a> by Andreas Backström and contributors.{" "}
++            <a href="https://github.com/ToolAndDieGuy/booklogr-home-assistant/blob/main/NOTICE" target="_blank" rel="noreferrer">Modified, unofficial version</a> for Home Assistant.
++          </p>
+         </div>
+         <div className="flex flex-row gap-4 justify-between">
+           <DarkThemeToggle />
 diff --git a/web/src/components/Library/BookItem.jsx b/web/src/components/Library/BookItem.jsx
-index 13ed1b5..dcf3c69 100644
+index 13ed1b5..0a74470 100644
 --- a/web/src/components/Library/BookItem.jsx
 +++ b/web/src/components/Library/BookItem.jsx
-@@ -19,7 +19,7 @@ function BookItem(props) {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState } from 'react'
+ import { Progress, Badge } from "flowbite-react";
+ import { Link } from 'react-router-dom';
+@@ -19,7 +20,7 @@ function BookItem(props) {
          <div className={`${props.view === "gallery" ? "flex-col min-h-full" : "min-w-full flex-row"} flex bg-white border border-gray-200 rounded-lg shadow md:flex-row md:max-w-md dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700`}>
                  <Img crossorigin="anonymous" className={`${props.view === "gallery" ? "w-full h-80" : "w-60 h-52"} object-cover  rounded-t-lg md:h-auto md:w-24 md:rounded-s-lg`} src={"https://covers.openlibrary.org/b/isbn/" + props.isbn + "-M.jpg?default=false"}
                      loader={<Skeleton count={1} width={96} height={"100%"} borderRadius={0} inline={true}/>}
@@ -163,7 +215,7 @@ index 13ed1b5..dcf3c69 100644
  
                  />
                  <div className="flex flex-col p-4 leading-normal w-full overflow-hidden">
-@@ -42,6 +42,12 @@ function BookItem(props) {
+@@ -42,6 +43,12 @@ function BookItem(props) {
                      )}
                  </p>
  
@@ -177,10 +229,15 @@ index 13ed1b5..dcf3c69 100644
                      <Badge color="gray" className="w-fit">{props.readingStatus}</Badge>
                  }
 diff --git a/web/src/components/Library/EditBookModal.jsx b/web/src/components/Library/EditBookModal.jsx
-index acf64c1..6e96a7d 100644
+index acf64c1..e03f794 100644
 --- a/web/src/components/Library/EditBookModal.jsx
 +++ b/web/src/components/Library/EditBookModal.jsx
-@@ -101,7 +101,7 @@ function EditBookModal(props) {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState, useEffect } from 'react'
+ import { TextInput, Button, Select, Label, Textarea, Tooltip, Card } from 'flowbite-react';
+ import useToast from '../../toast/useToast';
+@@ -101,7 +102,7 @@ function EditBookModal(props) {
                      <h2>{t("book.book_cover")}</h2>
                      <Img crossorigin="anonymous" width={200} height={200} className="shadow-2xl object-fit rounded" src={"https://covers.openlibrary.org/b/isbn/" + isbn + "-M.jpg?default=false"}
                          loader={<Skeleton count={1} width={200} height={200} borderRadius={0} inline={true}/>}
@@ -191,10 +248,11 @@ index acf64c1..6e96a7d 100644
                          <Button disabled>{t("actions.replace_cover")}</Button>
 diff --git a/web/src/components/Library/LibraryFilter.jsx b/web/src/components/Library/LibraryFilter.jsx
 new file mode 100644
-index 0000000..9879a76
+index 0000000..340f294
 --- /dev/null
 +++ b/web/src/components/Library/LibraryFilter.jsx
-@@ -0,0 +1,56 @@
+@@ -0,0 +1,57 @@
++// Added in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. Not part of BookLogr itself.
 +import { useEffect, useState } from 'react'
 +import { Select, TextInput } from 'flowbite-react';
 +import { RiSearch2Line } from "react-icons/ri";
@@ -252,10 +310,15 @@ index 0000000..9879a76
 +
 +export default LibraryFilter
 diff --git a/web/src/components/Library/LibraryPane.jsx b/web/src/components/Library/LibraryPane.jsx
-index 5d4d8b0..4313ba8 100644
+index 5d4d8b0..334d748 100644
 --- a/web/src/components/Library/LibraryPane.jsx
 +++ b/web/src/components/Library/LibraryPane.jsx
-@@ -13,6 +13,7 @@ import AddBookButton from '../AddBookButton';
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState, useEffect } from 'react'
+ import BookItem from './BookItem'
+ import { Tabs, Pagination } from "flowbite-react";
+@@ -13,6 +14,7 @@ import AddBookButton from '../AddBookButton';
  import BookSkeleton from '../BookSkeleton';
  import Controls from './Controls';
  import BookTabs from '../BookTabs';
@@ -263,7 +326,7 @@ index 5d4d8b0..4313ba8 100644
  
  const TAB_ALL = 0
  const TAB_CURRENTLY_READING = 1;
-@@ -77,6 +78,8 @@ function LibraryPane() {
+@@ -77,6 +79,8 @@ function LibraryPane() {
      const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
      const [authorFilter, setAuthorFilter] = useState(null);
  
@@ -272,7 +335,7 @@ index 5d4d8b0..4313ba8 100644
      const visibleTabSettings = getVisibleTabs();
      const tabs = TABS_CONFIG
          .filter(tab => visibleTabSettings[TAB_VISIBILITY_KEYS[tab.id]])
-@@ -104,7 +107,7 @@ function LibraryPane() {
+@@ -104,7 +108,7 @@ function LibraryPane() {
  
      useEffect(() => {
          setPage(1);
@@ -281,7 +344,7 @@ index 5d4d8b0..4313ba8 100644
  
      const translateTabsToStatus = () => {
          let status = "Currently reading";
-@@ -123,7 +126,7 @@ function LibraryPane() {
+@@ -123,7 +127,7 @@ function LibraryPane() {
      }
  
      const queryClient = useQueryClient();
@@ -290,7 +353,7 @@ index 5d4d8b0..4313ba8 100644
      const books = booksResponse?.data;
      const totalPages = books?.meta.total_pages > 0 ? books.meta.total_pages : 1;
      const refetchBooks = () => queryClient.invalidateQueries({ queryKey: ['books'] });
-@@ -144,6 +147,7 @@ function LibraryPane() {
+@@ -144,6 +148,7 @@ function LibraryPane() {
                  <Controls sort={sort} setSort={setSort} order={order} setOrder={setOrder} view={view} changeView={changeView}/>
              </div>
          </div>
@@ -298,7 +361,7 @@ index 5d4d8b0..4313ba8 100644
          <BookTabs tabs={tabs} activeTab={activeTab} onTabChange={handleTabChange}>
              {authorFilter &&
                  <div className="flex items-center justify-between gap-2 mb-4 px-3 py-2 rounded-lg bg-blue-50 text-blue-800 dark:bg-blue-900/40 dark:text-blue-200 w-full sm:w-fit">
-@@ -178,6 +182,7 @@ function LibraryPane() {
+@@ -178,6 +183,7 @@ function LibraryPane() {
                                  totalPages={item.total_pages} 
                                  currentPage={item.current_page}
                                  isbn={item.isbn}
@@ -306,7 +369,7 @@ index 5d4d8b0..4313ba8 100644
                                  description={item.description}
                                  readingStatus={item.reading_status}
                                  onAuthorClick={setAuthorFilter}
-@@ -195,7 +200,7 @@ function LibraryPane() {
+@@ -195,7 +201,7 @@ function LibraryPane() {
          </BookTabs>
          {books?.items.length > 0 &&
              <div className="flex flex-row justify-center pt-8">
@@ -316,10 +379,15 @@ index 5d4d8b0..4313ba8 100644
          }
  
 diff --git a/web/src/components/NotesFeedItem.jsx b/web/src/components/NotesFeedItem.jsx
-index 1ed3a50..aed7001 100644
+index 1ed3a50..0798a60 100644
 --- a/web/src/components/NotesFeedItem.jsx
 +++ b/web/src/components/NotesFeedItem.jsx
-@@ -75,8 +75,8 @@ function NotesFeedItem({ id, content, quotePage, date, bookTitle, bookIsbn, book
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import { useState } from 'react';
+ import { Badge, Tooltip } from 'flowbite-react';
+ import { RiDoubleQuotesR, RiStickyNoteLine, RiBookOpenLine, RiShareLine, RiCheckLine } from 'react-icons/ri';
+@@ -75,8 +76,8 @@ function NotesFeedItem({ id, content, quotePage, date, bookTitle, bookIsbn, book
                              loader={<Skeleton count={1} width={32} height={48} borderRadius={4} inline={true} />}
                              unloader={
                                  theme.mode === 'dark'
@@ -331,10 +399,15 @@ index 1ed3a50..aed7001 100644
                          />
                      </div>
 diff --git a/web/src/components/SearchBar.jsx b/web/src/components/SearchBar.jsx
-index d5580fa..a5d4913 100644
+index d5580fa..e1945f4 100644
 --- a/web/src/components/SearchBar.jsx
 +++ b/web/src/components/SearchBar.jsx
-@@ -135,7 +135,7 @@ function SearchBar(props) {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState, useEffect } from "react";
+ import { Button, TextInput, HR, useThemeMode } from "flowbite-react";
+ import { Link, useNavigate } from "react-router-dom";
+@@ -135,7 +136,7 @@ function SearchBar(props) {
                                              <div className="lg:row-span-2 md:mx-auto">
                                                  <Img crossorigin="anonymous" className="object-contain h-32" src={"https://covers.openlibrary.org/b/isbn/" + data.isbn + "-M.jpg?default=false"}
                                                      loader={<Skeleton count={1} width={100} height={"100%"} borderRadius={0} inline={true}/>}
@@ -343,7 +416,7 @@ index d5580fa..a5d4913 100644
                                                  />
                                              </div>
                                              <div className="row-span-2">
-@@ -161,7 +161,7 @@ function SearchBar(props) {
+@@ -161,7 +162,7 @@ function SearchBar(props) {
                                              <div className="lg:row-span-2 md:mx-auto">
                                                  <Img crossorigin="anonymous" className="object-contain h-32" src={"https://covers.openlibrary.org/b/isbn/" + data.isbn + "-M.jpg?default=false"}
                                                      loader={<Skeleton count={1} width={100} height={"100%"} borderRadius={0} inline={true}/>}
@@ -353,10 +426,15 @@ index d5580fa..a5d4913 100644
                                              </div>
                                              <div className="row-span-2">
 diff --git a/web/src/components/SidebarNav.jsx b/web/src/components/SidebarNav.jsx
-index c82cf98..9de5d31 100644
+index c82cf98..3c6c65e 100644
 --- a/web/src/components/SidebarNav.jsx
 +++ b/web/src/components/SidebarNav.jsx
-@@ -42,7 +42,7 @@ export default function SidebarNav() {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState, useEffect } from 'react';
+ import SearchBar from './SearchBar'
+ import { Sidebar, SidebarLogo, SidebarItem, SidebarItemGroup, SidebarItems, Modal, ModalBody, ModalHeader} from "flowbite-react";
+@@ -42,7 +43,7 @@ export default function SidebarNav() {
      return (
          <>
          <Sidebar collapsed={sidebarState} theme={customTheme} className="hidden md:block">
@@ -366,10 +444,15 @@ index c82cf98..9de5d31 100644
            </SidebarLogo>
              <SidebarItems>
 diff --git a/web/src/components/UpdateReadingStatusButton.jsx b/web/src/components/UpdateReadingStatusButton.jsx
-index e7f9b81..32b7662 100644
+index e7f9b81..e1446e4 100644
 --- a/web/src/components/UpdateReadingStatusButton.jsx
 +++ b/web/src/components/UpdateReadingStatusButton.jsx
-@@ -69,7 +69,7 @@ function UpdateReadingStatusButton(props) {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState }  from 'react'
+ import { Button, Modal, ModalHeader, ModalBody, ModalFooter } from 'flowbite-react'
+ import BooksService from '../services/books.service';
+@@ -69,7 +70,7 @@ function UpdateReadingStatusButton(props) {
                  <ModalBody>
                      <Confetti width={"640"} height={386} recycle={false} />
                      <div className="flex flex-col items-center justify-center text-center gap-2">
@@ -379,10 +462,11 @@ index e7f9b81..32b7662 100644
                              <h2>{t("book.update_reading.finished.title")}</h2>
                              <p>
 diff --git a/web/src/hooks/useBooks.js b/web/src/hooks/useBooks.js
-index 35fde37..14b445e 100644
+index 35fde37..0e5970f 100644
 --- a/web/src/hooks/useBooks.js
 +++ b/web/src/hooks/useBooks.js
-@@ -1,10 +1,10 @@
+@@ -1,10 +1,11 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
  import { useQuery } from '@tanstack/react-query'
  import BooksService from '../services/books.service'
  
@@ -397,10 +481,15 @@ index 35fde37..14b445e 100644
    })
  }
 diff --git a/web/src/main.jsx b/web/src/main.jsx
-index a691c50..799a94f 100644
+index a691c50..db3fe78 100644
 --- a/web/src/main.jsx
 +++ b/web/src/main.jsx
-@@ -34,7 +34,7 @@ const oidcConfig = {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React from 'react'
+ import ReactDOM from 'react-dom/client'
+ import App from './App.jsx'
+@@ -34,7 +35,7 @@ const oidcConfig = {
  ReactDOM.createRoot(document.getElementById('root')).render(
    <React.StrictMode>
      <QueryClientProvider client={queryClient}>
@@ -410,10 +499,15 @@ index a691c50..799a94f 100644
            <AuthProvider {...oidcConfig}>
              <GoogleOAuthProvider clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID}>
 diff --git a/web/src/pages/BookDetails.jsx b/web/src/pages/BookDetails.jsx
-index 496f012..bb0300c 100644
+index 496f012..6e47172 100644
 --- a/web/src/pages/BookDetails.jsx
 +++ b/web/src/pages/BookDetails.jsx
-@@ -74,7 +74,7 @@ function BookDetails() {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useEffect, useState } from 'react'
+ import { useParams } from "react-router-dom";
+ import OpenLibraryService from '../services/openlibrary.service';
+@@ -74,7 +75,7 @@ function BookDetails() {
                  <div className="lg:row-span-2 mx-auto">
                      <Img crossorigin="anonymous" className="shadow-2xl object-fit rounded" src={"https://covers.openlibrary.org/b/isbn/" + id + "-L.jpg?default=false"}
                          loader={<Skeleton count={1} width={320} height={500} borderRadius={0} inline={true}/>}
@@ -423,10 +517,15 @@ index 496f012..bb0300c 100644
                      </div>
                  <div>
 diff --git a/web/src/pages/Login.jsx b/web/src/pages/Login.jsx
-index 94627c6..f21977e 100644
+index 94627c6..77edfa2 100644
 --- a/web/src/pages/Login.jsx
 +++ b/web/src/pages/Login.jsx
-@@ -105,7 +105,7 @@ function Login() {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState, useEffect } from 'react'
+ import { Link, useNavigate } from 'react-router-dom';
+ import AuthService from '../services/auth.service';
+@@ -105,7 +106,7 @@ function Login() {
              <div className="flex flex-col min-h-[calc(100vh-200px)] items-center justify-center ">                
                  <div className="flex flex-col items-center mb-6">
                      <div className="flex items-center mb-1">
@@ -436,10 +535,15 @@ index 94627c6..f21977e 100644
                              BookLogr
                          </h1>
 diff --git a/web/src/pages/Register.jsx b/web/src/pages/Register.jsx
-index 059dbca..806abd8 100644
+index 059dbca..72d307a 100644
 --- a/web/src/pages/Register.jsx
 +++ b/web/src/pages/Register.jsx
-@@ -82,7 +82,7 @@ function Register() {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import React, { useState, useEffect } from 'react'
+ import { Link, useNavigate } from 'react-router-dom';
+ import AuthService from '../services/auth.service';
+@@ -82,7 +83,7 @@ function Register() {
              <div className="flex flex-col min-h-[calc(100vh-200px)] items-center justify-center px-4 py-4">                
                  <div className="flex flex-col items-center mb-6">
                      <div className="flex items-center mb-1">
@@ -449,20 +553,26 @@ index 059dbca..806abd8 100644
                              BookLogr
                          </h1>
 diff --git a/web/src/services/api.utils.jsx b/web/src/services/api.utils.jsx
-index dd3f43c..060673e 100644
+index dd3f43c..e1ca852 100644
 --- a/web/src/services/api.utils.jsx
 +++ b/web/src/services/api.utils.jsx
-@@ -1,3 +1,3 @@
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
  export const getAPIUrl = (endpoint) => {
 -    return new URL(endpoint, import.meta.env.VITE_API_ENDPOINT).toString();
 +    return new URL("api/" + endpoint, document.baseURI).toString();
  };
 \ No newline at end of file
 diff --git a/web/src/services/books.service.jsx b/web/src/services/books.service.jsx
-index cda5e7e..4187e2e 100644
+index cda5e7e..c7d397e 100644
 --- a/web/src/services/books.service.jsx
 +++ b/web/src/services/books.service.jsx
-@@ -10,13 +10,16 @@ const get_isbn = (isbn) => {
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import axios from "axios";
+ import authHeader from "./auth-header";
+ import { getAPIUrl } from "./api.utils";
+@@ -10,13 +11,16 @@ const get_isbn = (isbn) => {
      return axios.get(getAPIUrl(`v1/books/${isbn}`), {headers: authHeader() });
  }
  
@@ -482,10 +592,15 @@ index cda5e7e..4187e2e 100644
      return axios.get(getAPIUrl(`v1/books`),  { headers: authHeader(), params: params });
  }
 diff --git a/web/vite.config.js b/web/vite.config.js
-index c148fe2..9b175d5 100644
+index c148fe2..929aa22 100644
 --- a/web/vite.config.js
 +++ b/web/vite.config.js
-@@ -5,5 +5,7 @@ import flowbiteReact from "flowbite-react/plugin/vite";
+@@ -1,3 +1,4 @@
++// Modified in 2026 by ToolAndDieGuy for BookLogr for Home Assistant, which is unofficial. NOTICE lists the changes: https://github.com/ToolAndDieGuy/booklogr-home-assistant
+ import tailwindcss from "@tailwindcss/vite";
+ import react from "@vitejs/plugin-react";
+ import { defineConfig } from "vite";
+@@ -5,5 +6,7 @@ import flowbiteReact from "flowbite-react/plugin/vite";
  
  // https://vite.dev/config/
  export default defineConfig({

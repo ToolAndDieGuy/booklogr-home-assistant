@@ -55,7 +55,7 @@ bash tests/start.sh                                             # a throwaway Ho
 docker exec -i test-home python - < tests/end_to_end.py
 node tests/page.js                                              # needs Playwright
 bash tests/start.sh stop
-pip install pytest-homeassistant-custom-component && pytest     # needs Python 3.14
+bash tests/unit.sh
 ```
 
 To move to a newer BookLogr, change the commit and checksum in `booklogr/Dockerfile`, and make the patch fit.
